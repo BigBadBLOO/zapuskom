@@ -4,6 +4,7 @@
 
 - Контакты, реквизиты, цены и акция: `config.js`. Взяли проект по акции — уменьшите `offer.left`, при нуле акция исчезнет
 - Примеры бизнесов: `businesses.js`
+- Логотип: `logo*.svg`, пересобрать — `node make-logo.cjs`
 - Локальный просмотр: `npx serve .` или открыть `index.html`
 
 После привязки домена добавьте файл `CNAME` с именем домена и уберите `<meta name="robots" content="noindex">` из `index.html`.

@@ -18,16 +18,20 @@ $('extras').insertAdjacentHTML('beforeend', Object.entries(extras).map(([id, ext
 
 const renderBusiness = () => {
   const business = businesses[checked('business')];
-  ['--soft', '--deep', '--accent'].forEach((name, index) => $('window').style.setProperty(name, business.c[index]));
   $('window').innerHTML = `
     <div class="bar"><span>Пример, компания вымышленная</span><span class="copy">Копия сохранена</span></div>
     <div class="site">
-      <div class="site-nav"><b>${business.l}</b><span class="page">Услуги</span><span class="page">Цены</span><span class="page">О нас</span><span class="cart">Корзина: 2</span></div>
-      <div class="site-hero"><div><h3>${business.h}</h3><span class="text">${business.t}</span><span class="bars"><i></i><i></i><i></i></span><span class="action">${business.b}</span></div>${business.art}</div>
-      <div class="items">${business.i.map(([name, price, shapes]) => `<div><svg viewBox="0 0 120 80">${shapes}</svg>${name}<span class="price">${price}</span></div>`).join('')}</div>
-      <div class="slots"><b>${business.k}</b><u>10:00</u><u>12:30</u><u>16:00</u></div>
-      <div class="lead-form"><span>Имя</span><span>Телефон</span><b>Отправить</b></div>
-      <p class="address">${business.a}</p>
+      <div class="site-hero">
+        <div class="site-nav"><b>${business.l}</b><span class="page">Услуги</span><span class="page">Цены</span><span class="page">О нас</span><span class="cart">Корзина: 2</span></div>
+        <div class="pitch"><h3>${business.h}</h3><span class="text">${business.t}</span><span class="blank">Здесь будет ваш текст</span><span class="action">${business.b}</span></div>
+        ${business.art}
+      </div>
+      <div class="rest">
+        <div class="items">${business.i.map(([name, price]) => `<div>${name}<span class="price">${price}</span><span class="pick">В корзину</span></div>`).join('')}</div>
+        <div class="slots"><b>${business.k}</b><u>10:00</u><u>12:30</u><u>16:00</u></div>
+        <div class="lead-form"><span>Имя</span><span>Телефон</span><b>Отправить</b></div>
+        <p class="address">${business.a}</p>
+      </div>
     </div>
     <div class="crm"><b>Новая заявка в CRM</b>${business.crm}</div>`;
 };
@@ -80,7 +84,7 @@ const render = () => {
     chosen.includes('support') && `и ${rub(extras.support.price)} в месяц за поддержку`,
     isOffer && `Цена для первых трёх, дальше ${regular}`,
   ].filter(Boolean).join('\n');
-  $('window').className = ['window', id, ...chosen.map((extra) => `with-${extra}`)].join(' ');
+  $('window').className = ['window', `b-${checked('business')}`, id, ...chosen.map((extra) => `with-${extra}`)].join(' ');
   $('discuss').href = contactLink('Сайт для моего бизнеса', message());
 };
 
@@ -95,6 +99,7 @@ if (hasOffer) {
   $('offer').hidden = false;
   $('offer-title').textContent = `Первые три лендинга по ${rub(offer.price)}`;
   $('offer-left').textContent = `Свободно ${offer.left} из ${offer.total}.`;
+  $('lamps').innerHTML = Array.from({ length: offer.total }, (_, index) => `<i class="${index < offer.left ? 'on' : ''}"></i>`).join('');
   $('take-offer').addEventListener('click', () => {
     document.querySelector('[name=site][value=landing]').checked = true;
     render();
