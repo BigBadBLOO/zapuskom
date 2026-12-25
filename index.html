@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запуском — сайты для малого бизнеса с понятной сметой</title>
+  <meta name="description" content="Лендинги, сайты компаний и интернет-магазины. Соберите смету и сразу увидите цену. Сайт, домен и доступы оформляем на вас.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffcf0d">
+  <meta property="og:title" content="Запуском — сайты для малого бизнеса">
+  <meta property="og:description" content="Соберите смету и сразу увидите цену.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+
+  <div class="hero">
+    <header class="top wrap">
+      <a class="logo" href="./">Запуском</a>
+      <nav aria-label="Разделы">
+        <a href="#included">Что входит</a>
+        <a href="#process">Как работаем</a>
+        <a href="#questions">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap hero-grid">
+      <div class="pitch">
+        <h1>Запускаем сайты для малого бизнеса</h1>
+        <p class="lead">Отметьте, что вам нужно, и сразу увидите цену. Сайт, домен и все доступы оформляем на вас.</p>
+      </div>
+
+      <form class="estimate" id="estimate" aria-labelledby="estimate-title">
+        <h2 id="estimate-title">Смета на сайт</h2>
+        <fieldset>
+          <legend>Какой сайт нужен</legend>
+          <div id="sites"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Что добавить</legend>
+          <div id="extras"></div>
+        </fieldset>
+        <div class="total" aria-live="polite">
+          <span>Разработка</span>
+          <strong id="total"></strong>
+          <span id="monthly" class="monthly"></span>
+        </div>
+        <div class="actions">
+          <button type="button" id="copy">Скопировать смету</button>
+          <a id="send" class="button-secondary" href="#contacts">Обсудить проект</a>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <noscript><p>Лендинг — 45 000 ₽, сайт компании — от 100 000 ₽, интернет-магазин — от 150 000 ₽.</p></noscript>
+      </form>
+    </main>
+  </div>
+
+  <section id="included" class="wrap">
+    <h2>Что входит в любой сайт</h2>
+    <dl class="included">
+      <div><dt>Дизайн под вашу задачу</dt><dd>Сначала разбираемся, кто ваш клиент и что он должен сделать на сайте, потом рисуем.</dd></div>
+      <div><dt>Телефон и компьютер</dt><dd>Проверяем страницы на разных экранах до сдачи.</dd></div>
+      <div><dt>Форма заявки</dt><dd>Заявки приходят туда, где вы их увидите: в почту или CRM.</dd></div>
+      <div><dt>Персональные данные</dt><dd>Ставим согласия и политику, данные из форм храним на серверах в России.</dd></div>
+      <div><dt>Статистика</dt><dd>Подключаем Яндекс Метрику, чтобы было видно, откуда приходят люди.</dd></div>
+      <div><dt>Два круга правок</dt><dd>Дальнейшие изменения оцениваем заранее, до начала работы.</dd></div>
+    </dl>
+  </section>
+
+  <section id="process" class="process">
+    <div class="wrap">
+      <h2>Как работаем</h2>
+      <ol>
+        <li><h3>Разговор</h3><p>Обсуждаем задачу и состав работ. Если сайт вам не нужен, так и скажем.</p><p class="pay">Бесплатно</p></li>
+        <li><h3>Договор</h3><p>Фиксируем цену, срок и список страниц. Срок считаем с дня, когда получили материалы.</p><p class="pay">Предоплата 50%</p></li>
+        <li><h3>Сборка</h3><p>Показываем рабочую версию по ссылке. Вы смотрите её на своём телефоне и пишете правки.</p><p class="pay">Без доплат в рамках сметы</p></li>
+        <li><h3>Запуск</h3><p>Переносим сайт на ваш домен, проверяем заявки и передаём доступы.</p><p class="pay">Остаток 50%</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="questions" class="wrap questions">
+    <h2>Вопросы до начала</h2>
+    <div>
+      <details><summary>Кому будет принадлежать сайт?</summary><p>Вам. Домен и хостинг регистрируем на вас, код и доступы передаём после оплаты. Сайт можно перенести к другому подрядчику.</p></details>
+      <details><summary>Вы делаете сайты нейросетью?</summary><p>Нейросети помогают быстрее писать код. Структуру, дизайн и проверку делает человек, и отвечает за результат тоже он.</p></details>
+      <details><summary>Что нужно от меня?</summary><p>Рассказать о бизнесе, прислать фотографии и цены, вовремя смотреть промежуточные версии. Тексты можете написать сами или добавить в смету.</p></details>
+      <details><summary>За что придётся платить после запуска?</summary><p>За домен и хостинг, напрямую их продавцам. Поддержка по желанию: в неё входят резервные копии, контроль работы и час правок в месяц.</p></details>
+      <details><summary>Почему у части сайтов цена «от»?</summary><p>Она зависит от числа страниц, товаров и связей с другими системами. Точную сумму называем после разговора и закрепляем в договоре.</p></details>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <h2>Расскажите, какой сайт нужен</h2>
+      <p id="contact-note">Контакты появятся здесь к открытию студии.</p>
+      <ul id="contact-list"></ul>
+      <p class="legal" id="legal">Запуском</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
