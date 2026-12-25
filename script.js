@@ -1,95 +1,116 @@
-const { contacts, legal, sites, extras } = window.STUDIO;
+const { contacts, legal, offer, sites, extras } = window.STUDIO;
+const businesses = window.BUSINESSES;
 const $ = (id) => document.getElementById(id);
 const rub = (value) => `${value.toLocaleString('ru-RU')} ₽`;
+const checked = (name) => document.querySelector(`[name=${name}]:checked`).value;
+const extraInput = (id) => document.querySelector(`[name=extra][value=${id}]`);
+const hasOffer = offer.left > 0;
+let wantsCrm = false;
 
-const option = (type, name, item, note, price) => {
-  const label = document.createElement('label');
-  label.className = 'option';
-  const input = Object.assign(document.createElement('input'), { type, name, value: item.id });
-  const text = document.createElement('span');
-  text.className = 'option-name';
-  text.textContent = item.name;
-  if (note) {
-    const small = document.createElement('small');
-    small.textContent = note;
-    text.append(small);
-  }
-  const cost = document.createElement('span');
-  cost.className = 'option-price';
-  cost.textContent = price;
-  label.append(input, text, cost);
-  return label;
+const radios = (name, items) => Object.entries(items).map(([id, title], index) =>
+  `<label><input class="radio" type="radio" name="${name}" value="${id}" ${index ? '' : 'checked'}>${title}</label>`).join('');
+const names = (items, key) => Object.fromEntries(Object.entries(items).map(([id, item]) => [id, item[key]]));
+
+$('sites').innerHTML = radios('site', names(sites, 'name'));
+$('businesses').insertAdjacentHTML('beforeend', radios('business', names(businesses, 'n')));
+$('extras').insertAdjacentHTML('beforeend', Object.entries(extras).map(([id, extra]) =>
+  `<label><input type="checkbox" name="extra" value="${id}">${extra.name}<span id="price-${id}"></span></label>`).join(''));
+
+const renderBusiness = () => {
+  const business = businesses[checked('business')];
+  ['--soft', '--deep', '--accent'].forEach((name, index) => $('window').style.setProperty(name, business.c[index]));
+  $('window').innerHTML = `
+    <div class="bar"><span>Пример, компания вымышленная</span><span class="copy">Копия сохранена</span></div>
+    <div class="site">
+      <div class="site-nav"><b>${business.l}</b><span class="page">Услуги</span><span class="page">Цены</span><span class="page">О нас</span><span class="cart">Корзина: 2</span></div>
+      <div class="site-hero"><div><h3>${business.h}</h3><span class="text">${business.t}</span><span class="bars"><i></i><i></i><i></i></span><span class="action">${business.b}</span></div>${business.art}</div>
+      <div class="items">${business.i.map(([name, price, shapes]) => `<div><svg viewBox="0 0 120 80">${shapes}</svg>${name}<span class="price">${price}</span></div>`).join('')}</div>
+      <div class="slots"><b>${business.k}</b><u>10:00</u><u>12:30</u><u>16:00</u></div>
+      <div class="lead-form"><span>Имя</span><span>Телефон</span><b>Отправить</b></div>
+      <p class="address">${business.a}</p>
+    </div>
+    <div class="crm"><b>Новая заявка в CRM</b>${business.crm}</div>`;
 };
 
-sites.forEach((site, index) => {
-  const row = option('radio', 'site', site, site.note, `${site.from ? 'от ' : ''}${rub(site.price)}`);
-  row.querySelector('input').checked = index === 0;
-  $('sites').append(row);
-});
-extras.forEach((extra) => {
-  $('extras').append(option('checkbox', 'extra', extra, '', ''));
-});
-
-const read = () => {
-  const site = sites.find(({ id }) => id === document.querySelector('[name=site]:checked').value);
+const estimate = () => {
+  const id = checked('site');
+  const site = sites[id];
   const included = site.includes ?? [];
-  const chosen = extras.filter(
-    ({ id }) => !included.includes(id) && document.querySelector(`[name=extra][value=${id}]`).checked,
-  );
-  const sum = (list) => list.reduce((total, { price }) => total + price, 0);
+  const chosen = Object.keys(extras).filter((extra) => extraInput(extra).checked);
+  const added = chosen.filter((extra) => !included.includes(extra) && !extras[extra].monthly)
+    .reduce((sum, extra) => sum + extras[extra].price, 0);
+  const isOffer = hasOffer && id === 'landing';
   return {
-    site,
-    included,
-    chosen,
-    total: `${site.from ? 'от ' : ''}${rub(site.price + sum(chosen.filter((extra) => !extra.monthly)))}`,
-    monthly: sum(chosen.filter((extra) => extra.monthly)),
+    id, site, included, chosen, isOffer,
+    total: `${site.from ? 'от ' : ''}${rub((isOffer ? offer.price : site.price) + added)}`,
+    regular: rub(site.price + added),
   };
 };
 
-const render = () => {
-  const { included, total, monthly } = read();
-  extras.forEach((extra) => {
-    const input = document.querySelector(`[name=extra][value=${extra.id}]`);
-    const isIncluded = included.includes(extra.id);
-    input.disabled = isIncluded;
-    input.closest('label').querySelector('.option-price').textContent = isIncluded
-      ? 'входит'
-      : `${rub(extra.price)}${extra.monthly ? ' в месяц' : ''}`;
-  });
-  $('total').textContent = total;
-  $('monthly').textContent = monthly ? `и ${rub(monthly)} в месяц` : '';
-  $('status').textContent = '';
-};
-
-const summary = () => {
-  const { site, chosen, total, monthly } = read();
+const message = () => {
+  const { site, chosen, total } = estimate();
   return [
     'Здравствуйте! Хочу обсудить сайт.',
-    `Тип: ${site.name}`,
-    chosen.length && `Дополнительно: ${chosen.map(({ name }) => name.toLowerCase().replace('crm', 'CRM')).join(', ')}`,
-    `Смета: ${total}${monthly ? ` и ${rub(monthly)} в месяц` : ''}`,
+    `Бизнес: ${businesses[checked('business')].n}`,
+    `Сайт: ${site.name}`,
+    chosen.length && `Дополнительно: ${chosen.map((extra) => extras[extra].name).join(', ')}`,
+    `Смета: ${total}${chosen.includes('support') ? ` и ${rub(extras.support.price)} в месяц` : ''}`,
   ].filter(Boolean).join('\n');
 };
 
-$('estimate').addEventListener('change', render);
-$('estimate').addEventListener('submit', (event) => event.preventDefault());
-$('copy').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(summary());
-    $('status').textContent = 'Смета скопирована. Вставьте её в сообщение.';
-  } catch {
-    $('status').textContent = 'Не удалось скопировать. Сделайте снимок экрана со сметой.';
-  }
+const telegram = contacts.telegram.replace('@', '');
+const contactLink = (subject, text) => {
+  if (contacts.email) return `mailto:${contacts.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  if (telegram) return `https://t.me/${telegram}?text=${encodeURIComponent(text)}`;
+  if (contacts.phone) return `tel:${contacts.phone.replace(/[^+\d]/g, '')}`;
+  return '#contacts';
+};
+
+const render = () => {
+  const crm = extraInput('crm');
+  const crmIncluded = (sites[checked('site')].includes ?? []).includes('crm');
+  crm.disabled = crmIncluded;
+  crm.checked = crmIncluded || wantsCrm;
+  const { id, included, chosen, isOffer, total, regular } = estimate();
+  Object.entries(extras).forEach(([extra, { price, monthly }]) => {
+    $(`price-${extra}`).textContent = included.includes(extra) ? 'входит' : `${rub(price)}${monthly ? ' в месяц' : ''}`;
+  });
+  $('total').textContent = total;
+  $('note').textContent = [
+    chosen.includes('support') && `и ${rub(extras.support.price)} в месяц за поддержку`,
+    isOffer && `Цена для первых трёх, дальше ${regular}`,
+  ].filter(Boolean).join('\n');
+  $('window').className = ['window', id, ...chosen.map((extra) => `with-${extra}`)].join(' ');
+  $('discuss').href = contactLink('Сайт для моего бизнеса', message());
+};
+
+$('builder').addEventListener('change', ({ target }) => {
+  if (target.value === 'crm') wantsCrm = target.checked;
+  if (target.name === 'business') renderBusiness();
+  render();
 });
+$('builder').addEventListener('submit', (event) => event.preventDefault());
+
+if (hasOffer) {
+  $('offer').hidden = false;
+  $('offer-title').textContent = `Первые три лендинга по ${rub(offer.price)}`;
+  $('offer-left').textContent = `Свободно ${offer.left} из ${offer.total}.`;
+  $('take-offer').addEventListener('click', () => {
+    document.querySelector('[name=site][value=landing]').checked = true;
+    render();
+    $('builder').scrollIntoView();
+  });
+}
 
 const links = [
-  contacts.telegram && ['Telegram', `https://t.me/${contacts.telegram.replace('@', '')}`],
-  contacts.phone && [contacts.phone, `tel:${contacts.phone.replace(/[^+\d]/g, '')}`],
   contacts.email && [contacts.email, `mailto:${contacts.email}`],
+  telegram && ['Telegram', `https://t.me/${telegram}`],
+  contacts.phone && [contacts.phone, `tel:${contacts.phone.replace(/[^+\d]/g, '')}`],
 ].filter(Boolean);
-
 if (links.length) {
-  $('contact-note').textContent = 'Скопируйте смету и отправьте её нам или просто опишите задачу своими словами.';
+  $('soon').hidden = true;
+  $('ask').hidden = false;
+  $('ask').href = contactLink('Вопрос о сайте', 'Здравствуйте! Чем занимаюсь: \nОткуда сейчас приходят клиенты: ');
   links.forEach(([text, href]) => {
     const item = document.createElement('li');
     item.append(Object.assign(document.createElement('a'), { textContent: text, href }));
@@ -98,4 +119,5 @@ if (links.length) {
 }
 if (legal) $('legal').textContent = legal;
 
+renderBusiness();
 render();
