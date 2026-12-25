@@ -16,6 +16,22 @@ $('businesses').insertAdjacentHTML('beforeend', radios('business', names(busines
 $('extras').insertAdjacentHTML('beforeend', Object.entries(extras).map(([id, extra]) =>
   `<label><input type="checkbox" name="extra" value="${id}">${extra.name}<span id="price-${id}"></span></label>`).join(''));
 
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const play = () => {
+  delete $('window').dataset.wait;
+  const { motion } = businesses[checked('business')];
+  const art = $('window').querySelector('.site-hero svg');
+  if (!motion || calm.matches) return;
+  const started = performance.now();
+  const frame = (now) => {
+    if (!art.isConnected) return;
+    const progress = Math.min(Math.max((now - started) / 1300, 0), 1);
+    motion(art, 1 - (1 - progress) ** 3);
+    if (progress < 1) requestAnimationFrame(frame);
+  };
+  frame(started);
+};
+
 const renderBusiness = () => {
   const business = businesses[checked('business')];
   $('window').innerHTML = `
@@ -92,6 +108,10 @@ $('builder').addEventListener('change', ({ target }) => {
   if (target.value === 'crm') wantsCrm = target.checked;
   if (target.name === 'business') renderBusiness();
   render();
+  if (target.name === 'business') {
+    $('window').style.removeProperty('--start');
+    play();
+  }
 });
 $('builder').addEventListener('submit', (event) => event.preventDefault());
 
@@ -126,3 +146,10 @@ if (legal) $('legal').textContent = legal;
 
 renderBusiness();
 render();
+$('window').dataset.wait = '';
+$('window').style.setProperty('--start', '.6s');
+new IntersectionObserver((entries, observer) => {
+  if (!entries.some((entry) => entry.isIntersecting)) return;
+  observer.disconnect();
+  if ('wait' in $('window').dataset) play();
+}, { threshold: 0.35 }).observe($('window'));
