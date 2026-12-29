@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Хостинг может отдать главную вместо несуществующей страницы: тогда показываем 404 -->
+  <script>if (location.protocol !== 'file:' && !/^\/(index\.html|404\.html)?$/.test(location.pathname)) location.replace('/404.html');</script>
   <title>Создание сайтов для малого бизнеса под ключ, цены — Запуском</title>
   <meta name="description" content="Лендинги, сайты компаний и интернет-магазины под ключ. Соберите свой вариант и сразу увидите цену. Договор, оплата в два этапа, домен на вас.">
   <meta name="theme-color" content="#c3d5cb">
