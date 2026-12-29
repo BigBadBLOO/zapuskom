@@ -2,5 +2,7 @@ User-agent: *
 Disallow: /admin/
 Disallow: /bot/
 Disallow: /docs/
+Disallow: /seo/
+Clean-param: business&site&extras /
 
 Sitemap: https://zapuskom.ru/sitemap.xml

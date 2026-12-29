@@ -23,7 +23,7 @@
     const box = document.createElement('section');
     box.className = 'consent';
     box.setAttribute('aria-label', 'Согласие на Яндекс Метрику');
-    box.innerHTML = `<p>Можно считать посещения через Яндекс Метрику? Она использует cookie. <a href="privacy.html#metrika">Подробнее</a></p>
+    box.innerHTML = `<p>Можно считать посещения через Яндекс Метрику? Она использует cookie. <a href="/privacy.html#metrika">Подробнее</a></p>
       <div><button type="button" value="yes">Разрешить</button><button type="button" value="no">Отказаться</button></div>`;
     box.addEventListener('click', ({ target }) => {
       if (target.tagName !== 'BUTTON') return;

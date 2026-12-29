@@ -195,6 +195,15 @@ if (links.length) {
 }
 if (legal) $('legal').textContent = legal;
 
+// Ссылки со страниц ниш: /?business=auto&site=landing&extras=texts,booking
+const query = new URLSearchParams(location.search);
+['business', 'site'].forEach((name) => {
+  const input = [...document.querySelectorAll(`[name=${name}]`)].find(({ value }) => value === query.get(name));
+  if (input) input.checked = true;
+});
+(query.get('extras') ?? '').split(',').forEach((id) => { if (extras[id]) extraInput(id).checked = true; });
+wantsCrm = extraInput('crm').checked;
+
 renderBusiness();
 render();
 $('window').dataset.wait = '';
