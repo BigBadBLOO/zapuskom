@@ -1,0 +1,11 @@
+{
+  "name": "zapuskom",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "site": "npx serve .",
+    "admin": "node admin/server.js",
+    "admin:user": "node admin/user.js",
+    "admin:test": "node --test admin/test/admin.test.js"
+  }
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Запуском</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login">
+  <form id="login-form">
+    <img src="logo.svg" alt="Запуском" width="196" height="46">
+    <h1 class="hidden">Вход в админку</h1>
+    <label>Логин<input name="login" autocomplete="username" autocapitalize="none" required autofocus></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+    <p id="error" role="alert" hidden></p>
+    <button>Войти</button>
+  </form>
+  <script type="module" src="login.js"></script>
+</body>
+</html>

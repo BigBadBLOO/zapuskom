@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запуском — админка</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img class="logo" src="logo.svg" alt="Запуском" width="162" height="38">
+    <button type="button" id="add-lead">Добавить заявку</button>
+    <button type="button" class="quiet" id="logout">Выйти</button>
+  </header>
+  <main>
+    <p id="error" role="alert" hidden></p>
+    <h1 class="hidden">Воронка и деньги</h1>
+    <dl id="totals"></dl>
+    <section aria-label="Воронка"><div id="board"></div></section>
+    <details id="lost"><summary></summary><div></div></details>
+    <section><h2>Сколько приносят клиенты</h2><div class="scroll" id="clients"></div></section>
+    <section>
+      <div class="section-head"><h2>Откуда приходят</h2><button type="button" class="quiet" id="add-spend">Записать расход</button></div>
+      <div class="scroll" id="channels"></div>
+      <details id="spend"><summary>Расходы на рекламу</summary><div class="scroll"></div></details>
+    </section>
+  </main>
+
+  <dialog id="lead-dialog" aria-labelledby="lead-title">
+    <form method="dialog" id="lead-form">
+      <h2 id="lead-title"></h2>
+      <div class="fields">
+        <label>Имя или компания<input name="name" required maxlength="120"></label>
+        <label>Контакт<input name="contact" maxlength="200"></label>
+        <label>Источник<input name="source" list="sources" required maxlength="60"></label>
+        <label>Дата заявки<input name="createdAt" type="date" required></label>
+        <label class="wide">Что нужно<textarea name="need" rows="3"></textarea></label>
+        <label>Стадия<select name="stage"><option value="new">Заявка</option><option value="work">Обработка</option><option value="client">Клиент</option><option value="lost">Отказ</option></select></label>
+        <label id="reason-field">Причина отказа<input name="lostReason" maxlength="200"></label>
+        <label>Следующий шаг<input name="nextAction" maxlength="200"></label>
+        <label>Когда<input name="nextDate" type="date"></label>
+        <label>Цена проекта, ₽<input name="price" type="number" min="0" step="1"></label>
+        <label>Поддержка в месяц, ₽<input name="monthly" type="number" min="0" step="1"></label>
+        <label>Потрачено часов<input name="hours" type="number" min="0" step="0.5"></label>
+      </div>
+      <fieldset id="payments"><legend>Полученные оплаты</legend><div></div><button type="button" class="quiet" id="add-payment">Добавить оплату</button></fieldset>
+      <div class="dialog-actions"><button value="save">Сохранить</button><button type="button" class="quiet" data-close>Отмена</button><button type="button" class="danger" id="delete-lead">Удалить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="spend-dialog" aria-labelledby="spend-title">
+    <form method="dialog" id="spend-form">
+      <h2 id="spend-title">Расход на рекламу</h2>
+      <div class="fields">
+        <label>Источник<input name="source" list="sources" required maxlength="60"></label>
+        <label>Дата<input name="date" type="date" required></label>
+        <label>Сумма, ₽<input name="amount" type="number" min="1" step="1" required></label>
+      </div>
+      <div class="dialog-actions"><button value="save">Сохранить</button><button type="button" class="quiet" data-close>Отмена</button></div>
+    </form>
+  </dialog>
+  <datalist id="sources"></datalist>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

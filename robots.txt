@@ -1,4 +1,6 @@
 User-agent: *
-Allow: /
+Disallow: /admin/
+Disallow: /bot/
+Disallow: /docs/
 
 Sitemap: https://zapuskom.ru/sitemap.xml
