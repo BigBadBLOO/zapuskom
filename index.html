@@ -77,6 +77,17 @@
     <p class="legal" id="legal"></p>
   </footer>
 
+  <dialog class="letter" id="letter" aria-labelledby="letter-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <h2 id="letter-title">Напишите нам</h2>
+    <p>Отправьте этот текст на <b id="letter-email"></b></p>
+    <textarea id="letter-text" rows="7" aria-label="Текст письма"></textarea>
+    <p>Откройте письмо в своей почте:</p>
+    <div class="mails" id="mails"></div>
+    <button class="key" type="button" id="copy">Скопировать адрес и текст</button>
+    <p class="copied" id="copied" role="status"></p>
+  </dialog>
+
   <script src="config.js"></script>
   <script src="businesses.js"></script>
   <script src="script.js"></script>

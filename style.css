@@ -208,6 +208,16 @@ footer { overflow: hidden; padding: clamp(56px, 7vw, 110px) var(--gutter) 28px; 
 .sign { display: block; width: 100%; margin-top: clamp(56px, 8vw, 130px); }
 .legal { margin-top: 24px; font-size: 16px; }
 
+.letter { width: min(560px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 28px; border: 0; border-radius: 14px; background: var(--plate); color: var(--ink); }
+.letter::backdrop { background: rgb(12 42 32 / .65); }
+.letter h2 { margin-bottom: 10px; padding-right: 48px; font-size: 44px; }
+.close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font: 400 34px/1 Sofia, sans-serif; cursor: pointer; }
+.letter textarea { display: block; width: 100%; margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: inherit; font: inherit; resize: vertical; }
+.mails { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 4px 0 18px; }
+.mails a { padding-block: 8px; font-weight: 700; }
+.letter .key { width: 100%; }
+.copied { min-height: 1.42em; margin-top: 8px; }
+
 @media (max-width: 1100px) {
   .businesses { gap: 0 16px; }
   .businesses legend { float: none; width: 100%; }

@@ -127,6 +127,44 @@ if (hasOffer) {
   });
 }
 
+const mails = {
+  'Mail.ru': (to, subject, body) => `https://e.mail.ru/compose/?to=${to}&subject=${subject}&body=${body}`,
+  'Яндекс': (to, subject, body) => `https://mail.yandex.ru/compose?to=${to}&subject=${subject}&body=${body}`,
+  'Gmail': (to, subject, body) => `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`,
+  'Почтовая программа': (to, subject, body) => `mailto:${to}?subject=${subject}&body=${body}`,
+};
+const openLetter = (subject, text) => {
+  const update = () => {
+    $('copied').textContent = '';
+    const parts = [contacts.email, subject, $('letter-text').value].map(encodeURIComponent);
+    [...$('mails').children].forEach((link) => { link.href = mails[link.textContent](...parts); });
+  };
+  $('letter-email').textContent = contacts.email;
+  $('letter-text').value = text;
+  $('mails').replaceChildren(...Object.keys(mails).map((name) => Object.assign(document.createElement('a'),
+    { textContent: name, ...(name === 'Почтовая программа' ? {} : { target: '_blank', rel: 'noopener' }) })));
+  $('letter-text').oninput = update;
+  update();
+  $('letter').showModal();
+};
+const writeOnClick = (link, subject, text) => link.addEventListener('click', (event) => {
+  if (!contacts.email) return;
+  event.preventDefault();
+  openLetter(subject, text());
+});
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(`${contacts.email}\n\n${$('letter-text').value}`);
+    $('copied').textContent = 'Скопировано. Вставьте в письмо.';
+  } catch {
+    $('letter-text').select();
+    $('copied').textContent = 'Не получилось скопировать. Текст выделен, скопируйте его вручную.';
+  }
+});
+$('letter').addEventListener('click', ({ target }) => target === $('letter') && $('letter').close());
+writeOnClick($('discuss'), 'Сайт для моего бизнеса', message);
+
+const question = 'Здравствуйте! Чем занимаюсь: \nОткуда сейчас приходят клиенты: ';
 const links = [
   contacts.email && [contacts.email, `mailto:${contacts.email}`],
   telegram && ['Telegram', `https://t.me/${telegram}`],
@@ -135,10 +173,13 @@ const links = [
 if (links.length) {
   $('soon').hidden = true;
   $('ask').hidden = false;
-  $('ask').href = contactLink('Вопрос о сайте', 'Здравствуйте! Чем занимаюсь: \nОткуда сейчас приходят клиенты: ');
+  $('ask').href = contactLink('Вопрос о сайте', question);
+  writeOnClick($('ask'), 'Вопрос о сайте', () => question);
   links.forEach(([text, href]) => {
     const item = document.createElement('li');
-    item.append(Object.assign(document.createElement('a'), { textContent: text, href }));
+    const link = Object.assign(document.createElement('a'), { textContent: text, href });
+    if (href.startsWith('mailto:')) writeOnClick(link, 'Вопрос о сайте', () => question);
+    item.append(link);
     $('contact-list').append(item);
   });
 }
