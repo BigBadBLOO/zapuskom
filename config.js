@@ -1,7 +1,7 @@
 window.STUDIO = {
   contacts: {
     email: 'zapuskom.develop@mail.ru',
-    telegram: 'zapuskom_bot',
+    telegram: '',
     phone: '',
   },
   legal: 'ИП Агапов Ефим Вячеславович, ИНН 540411125848, ОГРНИП 322508100131924',

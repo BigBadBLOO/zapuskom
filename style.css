@@ -219,6 +219,13 @@ footer { overflow: hidden; padding: clamp(56px, 7vw, 110px) var(--gutter) 28px; 
 .copy-text { padding: 8px 0; border: 0; background: none; color: inherit; font: 700 18px/1.4 Sofia, sans-serif; text-decoration: underline; cursor: pointer; }
 .copied { min-height: 1.42em; margin-top: 8px; }
 
+.policy { max-width: 820px; margin: 0 auto; padding: 22px 18px 80px; }
+.policy h1 { margin: 40px 0 20px; font-size: clamp(36px, 5vw, 60px); }
+.policy h2 { margin: 40px 0 10px; font-size: 30px; line-height: 1.1; }
+.policy p + p, .policy ul, .policy ul + p { margin-top: 12px; }
+.policy ul { padding-left: 20px; list-style: disc; }
+.policy li + li { margin-top: 6px; }
+
 @media (max-width: 1100px) {
   .businesses { gap: 0 16px; }
   .businesses legend { float: none; width: 100%; }
