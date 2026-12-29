@@ -1,10 +1,10 @@
 window.STUDIO = {
   contacts: {
-    email: '',
+    email: 'zapuskom.develop@mail.ru',
     telegram: '',
     phone: '',
   },
-  legal: '',
+  legal: 'ИП Агапов Ефим Вячеславович, ИНН 540411125848, ОГРНИП 322508100131924',
   offer: { price: 25000, total: 3, left: 3 },
   sites: {
     landing: { name: 'Лендинг', price: 45000 },
