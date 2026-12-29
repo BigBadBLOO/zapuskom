@@ -215,7 +215,8 @@ footer { overflow: hidden; padding: clamp(56px, 7vw, 110px) var(--gutter) 28px; 
 .letter textarea { display: block; width: 100%; margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: inherit; font: inherit; resize: vertical; }
 .mails { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 4px 0 18px; }
 .mails a { padding-block: 8px; font-weight: 700; }
-.letter .key { width: 100%; }
+.letter .key { width: 100%; margin: 12px 0 22px; }
+.copy-text { padding: 8px 0; border: 0; background: none; color: inherit; font: 700 18px/1.4 Sofia, sans-serif; text-decoration: underline; cursor: pointer; }
 .copied { min-height: 1.42em; margin-top: 8px; }
 
 @media (max-width: 1100px) {

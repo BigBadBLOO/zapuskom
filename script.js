@@ -133,12 +133,14 @@ const mails = {
   'Gmail': (to, subject, body) => `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`,
   'Почтовая программа': (to, subject, body) => `mailto:${to}?subject=${subject}&body=${body}`,
 };
-const openLetter = (subject, text) => {
+const openLetter = (subject, text, code) => {
   const update = () => {
     $('copied').textContent = '';
     const parts = [contacts.email, subject, $('letter-text').value].map(encodeURIComponent);
     [...$('mails').children].forEach((link) => { link.href = mails[link.textContent](...parts); });
   };
+  $('by-telegram').hidden = !telegram;
+  $('to-telegram').href = `https://t.me/${telegram}${code ? `?start=${code}` : ''}`;
   $('letter-email').textContent = contacts.email;
   $('letter-text').value = text;
   $('mails').replaceChildren(...Object.keys(mails).map((name) => Object.assign(document.createElement('a'),
@@ -147,10 +149,10 @@ const openLetter = (subject, text) => {
   update();
   $('letter').showModal();
 };
-const writeOnClick = (link, subject, text) => link.addEventListener('click', (event) => {
+const writeOnClick = (link, subject, text, code) => link.addEventListener('click', (event) => {
   if (!contacts.email) return;
   event.preventDefault();
-  openLetter(subject, text());
+  openLetter(subject, text(), code?.());
 });
 $('copy').addEventListener('click', async () => {
   try {
@@ -162,7 +164,12 @@ $('copy').addEventListener('click', async () => {
   }
 });
 $('letter').addEventListener('click', ({ target }) => target === $('letter') && $('letter').close());
-writeOnClick($('discuss'), 'Сайт для моего бизнеса', message);
+// Выбор для бота, см. order в bot/worker.js
+const orderCode = () => {
+  const { id, chosen, total } = estimate();
+  return [checked('business'), id, chosen.join('_'), total.replace(/\D/g, '')].join('-');
+};
+writeOnClick($('discuss'), 'Сайт для моего бизнеса', message, orderCode);
 
 const question = 'Здравствуйте! Чем занимаюсь: \nОткуда сейчас приходят клиенты: ';
 const links = [
