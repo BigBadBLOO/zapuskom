@@ -148,13 +148,16 @@ const openLetter = (subject, text, code) => {
   $('letter-text').oninput = update;
   update();
   $('letter').showModal();
+  goal('letter_open');
 };
 const writeOnClick = (link, subject, text, code) => link.addEventListener('click', (event) => {
   if (!contacts.email) return;
   event.preventDefault();
   openLetter(subject, text(), code?.());
 });
+$('mails').addEventListener('click', ({ target }) => target.closest('a') && goal('mail_click'));
 $('copy').addEventListener('click', async () => {
+  goal('letter_copy');
   try {
     await navigator.clipboard.writeText(`${contacts.email}\n\n${$('letter-text').value}`);
     $('copied').textContent = 'Скопировано. Вставьте в письмо.';

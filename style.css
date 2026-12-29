@@ -219,6 +219,13 @@ footer { overflow: hidden; padding: clamp(56px, 7vw, 110px) var(--gutter) 28px; 
 .copy-text { padding: 8px 0; border: 0; background: none; color: inherit; font: 700 18px/1.4 Sofia, sans-serif; text-decoration: underline; cursor: pointer; }
 .copied { min-height: 1.42em; margin-top: 8px; }
 
+.consent { position: fixed; z-index: 10; right: 18px; bottom: 18px; left: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; max-width: 760px; margin-left: auto; padding: 16px 20px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 16px; }
+.consent p { flex: 1 1 300px; }
+.consent div { display: flex; gap: 10px; }
+.consent button { padding: 11px 18px; border: 0; border-radius: 8px; background: #fff; color: var(--ink); font: 700 16px/1.2 Sofia, sans-serif; cursor: pointer; }
+.consent button:hover { background: var(--enamel); }
+.consent :focus-visible { outline-color: #fff; }
+
 .policy { max-width: 820px; margin: 0 auto; padding: 22px 18px 80px; }
 .policy h1 { margin: 40px 0 20px; font-size: clamp(36px, 5vw, 60px); }
 .policy h2 { margin: 40px 0 10px; font-size: 30px; line-height: 1.1; }
